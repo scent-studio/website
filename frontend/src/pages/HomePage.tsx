@@ -81,7 +81,7 @@ export default function HomePage() {
 
       {ready && bundles.length > 0 && (
         <ProductGrid
-          title="Perfume Bundles"
+          title="Scent Studio Bundles"
           subtitle="Curated gift sets for every occasion"
           products={bundles}
           viewAllLink="/shop?filters[tags]=bundle"

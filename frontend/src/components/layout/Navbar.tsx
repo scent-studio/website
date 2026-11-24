@@ -80,7 +80,7 @@ export default function Navbar({ onSearchOpen, onCartOpen, onMobileMenuOpen }: N
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-[4.25rem] md:h-[5.25rem]">
+        <div className="relative flex items-center justify-between h-[4.25rem] md:h-[5.25rem]">
           <button
             className="md:hidden text-luxury-charcoal/70 hover:text-luxury-charcoal transition-colors"
             onClick={onMobileMenuOpen}
@@ -88,7 +88,7 @@ export default function Navbar({ onSearchOpen, onCartOpen, onMobileMenuOpen }: N
             <Menu size={22} />
           </button>
 
-          <Link to="/" className="flex-shrink-0">
+          <Link to="/" className="flex-shrink-0 absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0">
             <img
               src="/logo.png"
               alt="Scent Studio"
