@@ -129,7 +129,7 @@ export default function ProductCard({ product, index = 0, preferredSize }: Produ
 >
       <div className="relative overflow-hidden bg-luxury-warm">
         <Link to={`/product/${product.slug}`}>
-          <div className="aspect-[3/4] sm:w-[426px] lg:w-full sm:aspect-[4/5] md:aspect-[3/4] lg:aspect-[4/5] overflow-hidden w-full min-h-[260px] sm:min-h-[320px] md:min-h-[360px] lg:min-h-[420px]">
+          <div className="aspect-[3/4] sm:w-[426px] lg:w-full sm:aspect-[4/5] md:aspect-[3/4] lg:aspect-[4/5] overflow-hidden w-full sm:min-h-[320px] md:min-h-[360px] lg:min-h-[420px]">
             <img
               src={image}
               alt={product.name}
@@ -182,12 +182,12 @@ export default function ProductCard({ product, index = 0, preferredSize }: Produ
         </motion.div>
       </div>
 
-      <div className="pt-4 pb-2">
+      <div className="pt-3 sm:pt-4 pb-2">
         {brandName && (
           <p className="text-[11px] text-luxury-steel tracking-[0.18em] uppercase mb-1">{brandName}</p>
         )}
         <Link to={`/product/${product.slug}`}>
-          <h3 className="font-serif text-lg text-luxury-charcoal leading-snug hover:text-luxury-gold-dark transition-colors">
+          <h3 className="font-serif text-sm sm:text-lg text-luxury-charcoal leading-snug hover:text-luxury-gold-dark transition-colors">
             {product.name}
           </h3>
         </Link>
@@ -196,7 +196,7 @@ export default function ProductCard({ product, index = 0, preferredSize }: Produ
           <span className="text-xs text-luxury-steel">({reviews})</span>
         </div>
         <div className="mt-2 flex items-baseline gap-2 flex-wrap">
-          <span className="text-base font-medium text-luxury-charcoal">
+          <span className="text-sm sm:text-base font-medium text-luxury-charcoal">
             {formatPrice(price)}
           </span>
           {hasDiscount && original != null && (

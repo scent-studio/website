@@ -38,16 +38,12 @@ export default function ProductGrid({
         {title && <SectionTitle title={title} subtitle={subtitle} />}
         <div
           className={cn(
-            'flex gap-3 overflow-x-auto pb-2 snap-x snap-mandatory min-w-0',
-            'sm:pb-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:snap-none',
+            'grid grid-cols-2 gap-x-3 gap-y-6 min-w-0 sm:gap-4',
             columnsMap[columns]
           )}
         >
           {products.map((product, idx) => (
-            <div
-              key={product._id}
-              className="min-w-[72%] snap-center flex-shrink-0 sm:min-w-0 sm:flex-shrink"
-            >
+            <div key={product._id} className="min-w-0">
               <ProductCard product={product} index={idx} preferredSize={preferredSize} />
             </div>
           ))}
