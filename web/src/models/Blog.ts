@@ -68,7 +68,6 @@ blogSchema.pre('save', async function (this: any) {
 
 });
 
-blogSchema.index({ slug: 1 });
 blogSchema.index({ tags: 1 });
 blogSchema.index({ isPublished: 1, publishedAt: -1 });
 

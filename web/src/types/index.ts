@@ -379,23 +379,13 @@ export interface RegisterFormData {
   passwordConfirm: string;
 }
 
+/** Everything money-related (prices, shipping, tax, discount, total) is computed by the server. */
 export interface CreateOrderPayload {
-  orderItems: {
-    product: string;
-    name: string;
-    image: string;
-    size: string;
-    quantity: number;
-    price: number;
-  }[];
+  orderItems: { product: string; size: string; quantity: number }[];
   shippingAddress: Address;
   billingAddress: Address;
   paymentMethod: PaymentMethod;
-  subtotal: number;
-  tax: number;
-  shippingCost: number;
-  discount: number;
-  total: number;
+  /** Coupon code (not id). */
   coupon?: string;
   guestInfo?: GuestInfo;
 }

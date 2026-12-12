@@ -75,9 +75,10 @@ export interface ProductQuery {
   tags?: string[];
   flags?: Partial<Record<'isFeatured' | 'isTrending' | 'isBestSeller' | 'isNewArrival' | 'isGiftSet', boolean>>;
   size?: string;
+  onSale?: boolean;
 }
 
-const SORTABLE = new Set(['createdAt', 'price', 'discountedPrice', 'rating', 'name', 'totalSales']);
+const SORTABLE = new Set(['createdAt', 'price', 'discountedPrice', 'rating', 'name', 'totalSales', 'discount']);
 
 async function resolveRef(model: any, value: string) {
   if (mongoose.Types.ObjectId.isValid(value)) return value;
@@ -107,6 +108,7 @@ async function listProducts(q: ProductQuery) {
   if (q.tags?.length) filter.tags = { $in: q.tags };
   if (q.size) filter['sizes.size'] = { $regex: q.size.replace(/\D/g, '') || q.size, $options: 'i' };
   for (const [k, v] of Object.entries(q.flags || {})) if (v) filter[k] = true;
+  if (q.onSale) filter.discount = { $gt: 0 };
   if (q.minPrice != null || q.maxPrice != null) {
     filter.discountedPrice = {};
     if (q.minPrice != null) filter.discountedPrice.$gte = q.minPrice;

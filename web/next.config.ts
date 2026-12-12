@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
+  turbopack: { root: __dirname },
   poweredByHeader: false,
   images: {
     formats: ['image/avif', 'image/webp'],
@@ -8,10 +9,19 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'res.cloudinary.com' },
       { protocol: 'https', hostname: 'images.unsplash.com' },
     ],
+    localPatterns: [{ pathname: '/media/**' }, { pathname: '/uploads/**' }, { pathname: '/*' }],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   experimental: {
     optimizePackageImports: ['lucide-react', 'framer-motion', 'recharts'],
+  },
+  async redirects() {
+    return [
+      { source: '/privacy', destination: '/privacy-policy', permanent: true },
+      { source: '/shipping', destination: '/shipping-policy', permanent: true },
+      { source: '/returns', destination: '/return-policy', permanent: true },
+      { source: '/returns-exchanges', destination: '/return-policy', permanent: true },
+    ];
   },
   async headers() {
     return [

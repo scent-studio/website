@@ -150,7 +150,6 @@ const productSchema = new mongoose.Schema(
 );
 
 productSchema.index({ name: 'text', description: 'text', tags: 'text', topNotes: 'text', middleNotes: 'text', baseNotes: 'text' });
-productSchema.index({ slug: 1 });
 productSchema.index({ category: 1 });
 productSchema.index({ brand: 1 });
 productSchema.index({ price: 1 });
